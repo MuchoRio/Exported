@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f6f5f1;
+  --bg-panel: #ffffff;
+  --bg-desk: #eae8e1;
+  --bg-subtle: #f1efe9;
+  --border-subtle: #e2e0d8;
+  --border-strong: #cbc8bd;
+  --text-primary: #18181b;
+  --text-muted: #52525b;
+  --accent: #0f766e;
+  --accent-hover: #0d635c;
+  --accent-text: #0f766e;
+  --accent-soft: #e6f4f1;
+  --warn-bg: #fffbeb;
+  --warn-text: #b45309;
+  --warn-border: #fde68a;
+  --err-bg: #fef2f2;
+  --err-text: #b91c1c;
+  --err-border: #fecaca;
+}
+
+.dark {
+  --bg-canvas: #111315;
+  --bg-panel: #1a1d21;
+  --bg-desk: #0b0d0f;
+  --bg-subtle: #23272d;
+  --border-subtle: #2b3038;
+  --border-strong: #3e4550;
+  --text-primary: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --accent: #0f766e;
+  --accent-hover: #118a80;
+  --accent-text: #2dd4bf;
+  --accent-soft: #132a27;
+  --warn-bg: #29200d;
+  --warn-text: #fbbf24;
+  --warn-border: #78350f;
+  --err-bg: #2c1414;
+  --err-text: #f87171;
+  --err-border: #7f1d1d;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.paper-elevation {
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.08),
+    0 12px 30px rgba(15, 23, 42, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.print-only-root {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+    background: #ffffff !important;
+    color: #18181b !important;
+  }
+
+  .print-sheet-page {
+    break-after: page;
+    page-break-after: always;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+  }
+
+  .print-sheet-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
